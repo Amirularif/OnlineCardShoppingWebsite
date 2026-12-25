@@ -1,5 +1,6 @@
 import express from "express";
 import cardsRouter from "./routes/cards.js";
+import { db } from "./db.js";
 
 const app = express(); // create the server app
 const PORT = 5000;     // its "door number" on your PC
@@ -18,6 +19,11 @@ app.get("/api/hello", (req, res) => {
     });
 });
 
+//Test Cards data from DB
+app.get("/api/db-test", async (req, res) => {
+  const[rows] = await db.query("SELECT id, name, price FROM cards");
+  res.json(rows);
+})
 
 // Cards data
 app.use("/api/cards", cardsRouter);
