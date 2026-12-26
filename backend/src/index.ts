@@ -1,5 +1,6 @@
 import express from "express";
 import cardsRouter from "./routes/cards.js";
+import authRouter from "./routes/auth.js";
 import { db } from "./db.js";
 import swaggerUi from "swagger-ui-express";
 import {openapi} from "./openapi.js";
@@ -16,13 +17,6 @@ app.get("/api/health", (req, res) => {
   res.json({ status: "ok", message: "My first backend!" });
 });
 
-app.get("/api/hello", (req, res) => {
-    res.json({
-        status: "ok",
-        message: "Hello Bro!"
-    });
-});
-
 //Test Cards data from DB
 app.get("/api/db-test", async (req, res) => {
   const[rows] = await db.query("SELECT id, name, price FROM cards");
@@ -31,6 +25,9 @@ app.get("/api/db-test", async (req, res) => {
 
 // Card pictures, e.g. /images/singles/mew.png
 app.use("/images", express.static("images"));
+
+// User Data
+app.use("/api/auth", authRouter)
 
 // Cards data
 app.use("/api/cards", cardsRouter);
