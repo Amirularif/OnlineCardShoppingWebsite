@@ -2,17 +2,18 @@ import React from 'react';
 import '../styles.css';
 import '../styles-graded-card.css'
 import { Link } from 'react-router-dom';
+import { getCardImage } from '../utils/cardImage';
 
 function GradedCard({ id,title, name, description, stock, price, onAddToCart, image, code, set, rarity, condition }) {
   const handleAddToCart = () => {
     console.log('Adding item to cart:', { id,title, name, description, price, image, code, set, rarity });
-    onAddToCart({ id,title, name, description,stock, price, image, code, set, rarity, condition });
+    onAddToCart({ id, type: 'graded', title, name, description,stock, price, image, code, set, rarity, condition });
   };
 
   return (
     <div className="graded-card"> 
       <Link to={`/card/${id}`}>
-        <img src={require(`../images/graded/${image}`)} alt={name} className="graded-card-image"/>
+        <img src={getCardImage('graded', image)} alt={name} className="graded-card-image"/>
       </Link>
       <div className="graded-card-details">
         <div className="graded-name-container">

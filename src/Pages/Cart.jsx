@@ -3,6 +3,7 @@ import emptycarticon from '../icons/new cart.png'
 import TotalPrice from '../Components/totalprice';
 import Header from '../Components/header';
 import Footer from '../Components/footer';
+import { getCardImage } from '../utils/cardImage';
 import '../styles-cart.css';
 import '../styles-header.css'; 
 
@@ -84,7 +85,7 @@ function Cart({ cartItems, onRemoveFromCart }) {
           {cartItems.map((item, index) => (
             <div className="cart-item" key={index}>
               <div className="cart-item-left-container">
-                <img src={require(`../images/singles/${item.image}`)} alt={item.name} className="cart-item-image" />
+                <img src={getCardImage(item.type, item.image)} alt={item.name} className="cart-item-image" />
               </div>
               <div className="cart-item-middleleft-container">
                 <div className="cart-items-name-description">

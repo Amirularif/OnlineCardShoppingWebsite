@@ -1,9 +1,11 @@
 import { Router } from "express";
-import cardsData from "../data/cardsData.json" with {type: "json"};
+import type { RowDataPacket } from "mysql2";
+import {db} from "../db.js";
 
 // Shape of card
-interface Card {
+interface Card extends RowDataPacket{
     id: number;
+    type: "single" | "graded";
     title: string;
     name: string;
     description: string;
@@ -16,48 +18,57 @@ interface Card {
     condition: string;
 }
 
-const cards: Card[] = cardsData;
+const SELECT_CARDS = "SELECT id, type, title, name, description, stock, price, image, rarity, code," +
+  "set_name AS 'set', card_condition AS 'condition' FROM cards";
 const router = Router();
 
-// GET every cards
-// GET /api/cards           -> every card
-// GET /api/cards?name=mew  -> only matching cards
-router.get("/", (req, res) => {
-  const name = req.query.name;
-  const maxPrice = req.query.maxPrice;
-  const minPrice = req.query.minPrice;
-
-  let result = cards; // start with every card
+// GET all card
+router.get("/", async (req, res) => {
+  const { name, maxPrice, minPrice, type } = req.query;
+  const conditions: string[] = [];          // the SQL parts
+  const values: (string | number)[] = [];   // what fills each ?
 
   if (typeof name === "string") {
-    const search = name.toLowerCase();
-    result = result.filter((c) => c.name.toLowerCase().includes(search));
+    conditions.push("name LIKE ?");
+    values.push(`%${name}%`); // % means "anything here"
   }
 
   if (typeof maxPrice === "string") {
-    const max = Number(maxPrice);
-    result = result.filter((c) => c.price <= max);
+    conditions.push("price <= ?");
+    values.push(Number(maxPrice)); 
   }
 
   if (typeof minPrice === "string") {
-    const min = Number(minPrice);
-    result = result.filter((c) => c.price >= min);
+    conditions.push("price >= ?");
+    values.push(Number(minPrice)); 
   }
 
-  res.json(result);
+  if (typeof type === "string") {
+    conditions.push("type = ?");
+    values.push(type); 
+  }
+
+  let sql = SELECT_CARDS;
+  if (conditions.length > 0) {
+    sql += " WHERE " + conditions.join(" AND ");
+  }
+
+  const [cards] = await db.query<Card[]>(sql, values);
+  res.json(cards);
 });
 
 // GET one card
-router.get("/:id", (req, res) => {
-    const id = Number(req.params.id);
-    const card = cards.find((c) => c.id === id);
+router.get("/:id", async (req, res) => {
+  const id = Number(req.params.id);
+  const [cards] = await db.query<Card[]>(SELECT_CARDS + " WHERE id = ?", [id]);
+  const card = cards[0]; // the first (and only) match
 
-    if (!card) {
-        res.status(404).json({ message: "Card not found"});
-        return;
-    }
+  if (!card) {
+    res.status(404).json({ message: "Card not found" });
+    return;
+  }
 
-    res.json(card)
-})
+  res.json(card);
+});
 
 export default router;

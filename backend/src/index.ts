@@ -1,10 +1,14 @@
 import express from "express";
 import cardsRouter from "./routes/cards.js";
 import { db } from "./db.js";
+import swaggerUi from "swagger-ui-express";
+import {openapi} from "./openapi.js";
+import cors from "cors";
 
 const app = express(); // create the server app
 const PORT = 5000;     // its "door number" on your PC
 
+app.use(cors({ origin: "http://localhost:3000"}));
 app.use(express.json()); // lets us read JSON sent by React
 
 // When someone GETs /api/health, reply with JSON
@@ -25,8 +29,14 @@ app.get("/api/db-test", async (req, res) => {
   res.json(rows);
 })
 
+// Card pictures, e.g. /images/singles/mew.png
+app.use("/images", express.static("images"));
+
 // Cards data
 app.use("/api/cards", cardsRouter);
+
+// Swagger docs
+app.use("/api/docs", swaggerUi.serve, swaggerUi.setup(openapi));
 
 // Start waiting for requests
 app.listen(PORT, () => {

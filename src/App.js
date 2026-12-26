@@ -3,7 +3,6 @@ import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-d
 import Home from './Pages/Home';
 import Cart from './Pages/Cart';
 import CardDetail from './Pages/CardDetail';
-import cardsData from './cardsData.json';
 import GradedCards from './Pages/GradedCardPage';
 
 function App() {
@@ -18,7 +17,7 @@ function App() {
       <Routes>
         <Route path="/" element={<Home cartItems={cartItems} setCartItems={setCartItems}e  />} />
         <Route path="/cart" element={<Cart cartItems={cartItems} onRemoveFromCart={handleRemoveFromCart}/>} />
-        <Route path="/card/:id" element={<CardDetail cardsData={cardsData} />} />
+        <Route path="/card/:id" element={<CardDetail />} />
         <Route path="/gradedcard" element={<GradedCards cartItems={cartItems} setCartItems={setCartItems}e  />} />
         <Route path="*" element={<Navigate to="/" />} />
       </Routes>

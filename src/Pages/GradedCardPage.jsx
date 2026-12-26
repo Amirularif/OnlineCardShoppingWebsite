@@ -4,11 +4,12 @@ import Autobiography from '../Components/autobioheader';
 import Filter from '../Components/filter';
 import '../styles.css'; 
 import '../styles-header.css';
-import cardsData from '../gradedcardsData.json';
+import { useCards } from '../hooks/useCards';
 import Footer from '../Components/footer';
 import GradedCard from '../Components/gradedcard';
 
 function GradedCards(homeItems){
+  const { cards: cardsData, loading, error } = useCards('graded');
   const [searchTerm, setSearchTerm] = useState('');
   const [filteredCard, setFilteredCard] = useState([]);
   const [filterOptions, setFilterOptions] = useState({
@@ -36,7 +37,7 @@ function GradedCards(homeItems){
       return false;
     });
     setFilteredCard(filteredCards);
-  }, [filterOptions]);
+  }, [filterOptions, cardsData]);
 
   const handleSearch = (term) => {
     const foundCards = cardsData.filter(
@@ -66,7 +67,11 @@ function GradedCards(homeItems){
           <Filter filterOptions={filterOptions} onFilterChange={handleFilterChange}/>
         </div>
         <div className="card-container">
-        {filteredCard.length > 0 ? (
+        {loading ? (
+          <div className="no-result">Loading cards...</div>
+        ) : error ? (
+          <div className="no-result">{error}</div>
+        ) : filteredCard.length > 0 ? (
           filteredCard.map((card) => (
             <GradedCard
               id={card.id} 

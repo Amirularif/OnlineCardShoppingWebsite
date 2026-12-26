@@ -1,12 +1,13 @@
 import React, { useState } from 'react';
 import '../styles.css';
 import { Link } from 'react-router-dom';
+import { getCardImage } from '../utils/cardImage';
 
-function Card({ id,title, name, description, stock, price, onAddToCart, image, code, set, rarity, condition }) {
+function Card({ id, type = 'single', title, name, description, stock, price, onAddToCart, image, code, set, rarity, condition }) {
   const [showSuccessMessage, setShowSuccessMessage] = useState(false);
   const handleAddToCart = () => {
     console.log('Adding item to cart:', { id,title, name, description, price, image, code, set, rarity });
-    onAddToCart({ id,title, name, description,stock, price, image, code, set, rarity, condition });
+    onAddToCart({ id, type, title, name, description,stock, price, image, code, set, rarity, condition });
     
     setShowSuccessMessage(true);
 
@@ -18,7 +19,7 @@ function Card({ id,title, name, description, stock, price, onAddToCart, image, c
   return (
     <div className="card"> 
       <Link to={`/card/${id}`}>
-        <img src={require(`../images/singles/${image}`)} alt={name} className="card-image"/>
+        <img src={getCardImage(type, image)} alt={name} className="card-image"/>
       </Link>
       <div className="card-details">
         <div className="name-container">
