@@ -2,6 +2,9 @@ import { Router } from "express";
 import bcrypt from "bcryptjs";
 import type { ResultSetHeader, RowDataPacket } from "mysql2";
 import { db } from "../db.js";
+import jwt from "jsonwebtoken";
+import { requireAuth } from "../middleware/requireAuth.js";
+import crypto from "node:crypto";
 
 // Shape of user
 interface User extends RowDataPacket {
@@ -10,6 +13,18 @@ interface User extends RowDataPacket {
   username: string;
   email: string;
   password_hash: string;
+}
+
+interface RefreshToken extends RowDataPacket {
+    id: number;
+    user_id: number;
+}
+
+const REFRESH_DAYS = 7;
+
+// We save only a hash, so a stolen database can't be used to log in
+function hashToken(token: string) {
+  return crypto.createHash("sha256").update(token).digest("hex");
 }
 
 const router = Router();
@@ -85,7 +100,83 @@ router.post("/login", async (req, res) => {
     return;
   }
 
-  res.json({ id: user.id, name: user.name, username: user.username, email: user.email });
+  const accessToken = jwt.sign({ userId: user.id }, process.env.JWT_SECRET!, { expiresIn: "15m" });
+  const refreshToken = crypto.randomBytes(32).toString("hex");
+
+  await db.query(
+    "INSERT INTO refresh_tokens (user_id, token_hash, expires_at) VALUES (?, ?, NOW() + INTERVAL ? DAY)",
+    [user.id, hashToken(refreshToken), REFRESH_DAYS]
+  );
+
+  res.cookie("refreshToken", refreshToken, {
+    httpOnly: true,
+    sameSite: "lax",
+    secure: process.env.NODE_ENV === "production",
+    path: "/api/auth",
+    maxAge: REFRESH_DAYS * 24 * 60 * 60 * 1000, // 7 days in milliseconds
+  });
+
+  res.json({
+    accessToken,
+    user: { id: user.id, name: user.name, username: user.username, email: user.email },
+  });
+
 });
+
+router.get("/me", requireAuth, async (req, res) => {
+    const userId = res.locals.userId;
+    const [users] = await db.query<User[]>("SELECT * FROM users WHERE id = ?", [userId]);
+    const user = users[0];
+
+    if(!user) {
+        res.status(404).json({ message: "User not found"});
+        return;
+    }
+
+    res.json({
+        user: { id: user.id, name: user.name, username: user.username, email: user.email},
+    })
+})
+
+// POST /api/auth/refresh -> get a new access token
+router.post("/refresh", async (req, res) => {
+  const refreshToken = req.cookies.refreshToken;
+
+  if (typeof refreshToken !== "string") {
+    res.status(401).json({ message: "Please login" });
+    return;
+  }
+
+  const [tokens] = await db.query<RefreshToken[]>(
+    "SELECT * FROM refresh_tokens WHERE token_hash = ? AND expires_at > NOW()",
+    [hashToken(refreshToken)]
+  );
+
+  const savedToken = tokens[0];
+
+  if (!savedToken) {
+    res.status(401).json({ message: "Session expired, please login again"});
+    return;
+  }
+
+  const accessToken = jwt.sign({ userId: savedToken.user_id }, process.env.JWT_SECRET!, { expiresIn: "15m" });
+  res.json({ accessToken });
+
+});
+
+// POST /api/auth/logout -> end the session
+router.delete("/logout", async (req, res) => {
+  const refreshToken = req.cookies.refreshToken;
+
+  if (typeof refreshToken === "string") {
+    await db.query<RefreshToken[]> (
+        "DELETE FROM refresh_tokens WHERE token_hash = ?",
+        [hashToken(refreshToken)]
+    );};
+
+  res.clearCookie("refreshToken", { path: "/api/auth" });
+  res.json({ message: "Logged out" });
+});
+
 
 export default router;

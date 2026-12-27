@@ -1,0 +1,122 @@
+/* Login and register pages */
+.auth-container {
+    display: flex;
+    justify-content: center;
+    padding: 60px 20px;
+}
+
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 420px;
+    padding: 30px;
+    background-color: #F8F4F4;
+    border: 1px solid #D6D7DC;
+    border-radius: 10px;
+    color: #2F2838;
+}
+
+.auth-title {
+    margin: 0 0 10px;
+    font-family: 'GlacialIndifference', sans-serif;
+    font-size: 35px;
+}
+
+.auth-form label {
+    margin: 15px 0 5px;
+    font-weight: bold;
+}
+
+.auth-form input {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 16px;
+}
+
+.auth-hint {
+    margin: 5px 0 0;
+    font-size: 13px;
+    color: #555657;
+}
+
+.auth-error {
+    margin: 15px 0 0;
+    font-size: 14px;
+    color: #B3261E;
+}
+
+.auth-button {
+    margin-top: 20px;
+    padding: 12px 20px;
+    background-color: #2F2838;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.auth-button:hover {
+    background-color: #0a090c;
+}
+
+.auth-button:disabled {
+    opacity: 0.6;
+    cursor: default;
+}
+
+.auth-switch {
+    margin: 20px 0 0;
+    text-align: center;
+}
+
+.auth-switch a {
+    color: #2F2838;
+    font-weight: bold;
+}
+
+/* Profile menu in the header */
+.profile-menu {
+    position: relative;
+}
+
+.profile-button,
+.profile-button:hover {
+    padding: 0;
+    background: none;
+    border: none;
+}
+
+.profile-dropdown {
+    position: absolute;
+    top: 45px;
+    right: 0;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    width: 200px;
+    padding: 15px;
+    background-color: white;
+    color: #2F2838;
+    border: 1px solid #D6D7DC;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.profile-dropdown p {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.profile-name {
+    font-weight: bold;
+}
+
+.profile-username {
+    font-size: 14px;
+    color: #555657;
+}

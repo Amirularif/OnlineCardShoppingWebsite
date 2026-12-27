@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import logo from '../images/Pikachu.png';
 import cartIcon from '../icons/cart.png'
-import profileIcon from '../icons/profile.png'
+import ProfileMenu from './profilemenu';
 import { Link } from "react-router-dom";
 import '../styles-header.css'
 
@@ -69,7 +69,7 @@ function Header({ onSearch, totalItemsInCart }) {
           <img src={cartIcon} alt="Cart" className="icon" />
           {totalItemsInCart > 0 && <span className="cart-indicator">{totalItemsInCart}</span>}
         </Link>
-        <img src={profileIcon} alt="Profile" className="icon" />
+        <ProfileMenu />
       </div>
     </div>
   );

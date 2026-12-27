@@ -1,6 +1,11 @@
 export const openapi = {
   openapi: "3.0.3",
   info: { title: "Pokemon Card Shop API", version: "1.0.0" },
+  components: {
+    securitySchemes: {
+      bearerAuth: { type: "http", scheme: "bearer" },
+    },
+  },
   paths: {
     "/api/auth/register": {
       post: {
@@ -37,6 +42,36 @@ export const openapi = {
           200: { description: "Login success" },
           400: { description: "Login or password is missing" },
           401: { description: "Wrong login credentials"}
+        },
+      },
+    },
+    "/api/auth/refresh": {
+      post: {
+        tags: ["Auth"],
+        summary: "Refresh token",
+        responses : {
+          200: { description: "New access token" },
+          401: { description: "Not logged in, or session has expired" },
+        }
+      }
+    },
+    "/api/auth/logout": {
+      delete: {
+        tags: ["Auth"],
+        summary: "Logout",
+        responses : {
+          200: { description: "Logout successful" },
+        }
+      }
+    },
+    "/api/auth/me": {
+      get: {
+        tags: ["Auth"],
+        summary: "Get the logged-in user",
+        security: [{ bearerAuth: [] }], // needs a token
+        responses: {
+          200: { description: "The logged-in user" },
+          401: { description: "Not logged in" },
         },
       },
     },
