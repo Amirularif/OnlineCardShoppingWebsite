@@ -102,6 +102,77 @@ export const openapi = {
                 404: { description: "Card not found"}
             }
         }
-    }
+    },
+    "/api/cart": {
+      get: {
+        tags: ["Cart"],
+        summary: "Get carts detail",
+        security: [{ bearerAuth: [] }],
+        responses: {
+          200: { description: "Cart list" },
+          401: { description: "Not logged in, or session has expired"}
+        },
+      },
+    },
+    "/api/cart/items": {
+      post: {
+        tags: ["Cart"],
+        summary: "Add items into cart",
+        security: [{ bearerAuth: [] }],
+        requestBody: {
+          required: true,
+          content: {
+            "application/json": {
+              example: { cardId: 4 }
+            },
+          },
+        },
+        responses : {
+          201: { description: "Added to cart" },
+          400: { description: "cardId has to be a number" },
+          401: { description: "Not logged in, or session has expired" },
+          404: { description: "Card not found" },
+          409: { description: "Not enough cards in stock"}
+        }
+      }
+    },
+    "/api/cart/items/{cardId}": {
+      patch: {
+        tags: ["Cart"],
+        summary: "Update card quantity in cart",
+        security: [{ bearerAuth: [] }],
+        requestBody: {
+          required: true,
+          content: {
+            "application/json": {
+              example: { quantity: 2 }
+            },
+          },
+        },
+        parameters: [
+          { name: "cardId", in: "path", required: true, schema: { type: "integer" } },
+        ],
+        responses : {
+          200: { description: "Quantity updated" },
+          400: { description: "cardId has must be a number"},
+          401: { description: "Not logged in, or session has expired"},
+          404: { description: "The card is not in your cart" },
+          409: { description: "Not enough cards in stock" },
+        }
+      },
+      delete: {
+        tags: ["Cart"],
+        summary: "Remove card from cart",
+        security: [{ bearerAuth: [] }],
+        parameters: [
+          { name: "cardId", in: "path", required: true, schema: { type: "integer" } },
+        ],
+        responses : {
+          200: { description: "Removed from cart"},
+          400: { description: "cardId has must be a number"},
+          401: { description: "Not logged in, or session has expired"},
+        }
+      }
+    },
   },
 };

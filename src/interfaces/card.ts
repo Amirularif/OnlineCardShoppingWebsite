@@ -1,4 +1,4 @@
-export type CardType = 'single' | 'graded';
+export type CardType = 'single' | 'graded' | 'booster';
 
 // The shape of one card, as sent by the backend
 export interface Card {

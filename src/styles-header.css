@@ -103,8 +103,19 @@
 }
 
 .icon-container{
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
     margin-top: 35px;
     margin-right: 20px;
+}
+
+.icon-container a {
+    display: flex;
+}
+
+.cart-link {
+    position: relative;
 }
 
 .icon-container .icon {
@@ -121,8 +132,8 @@
     border-radius: 50%;
     padding: 2px 6px;
     position: absolute;
-    top: 55px;
-    right: 82px;
+    bottom: -6px;
+    right: -8px;
 }
 
 @media (max-width: 850px) {
@@ -198,8 +209,5 @@
         font-size: 8px;
         border-radius: 50%;
         padding: 2px 4px;
-        position: absolute;
-        top: 5.5%;
-        right: 4%;
     }
   }

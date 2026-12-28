@@ -1,15 +1,30 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import logo from '../images/Pikachu.png';
 import cartIcon from '../icons/cart.png'
 import ProfileMenu from './profilemenu';
-import { Link } from "react-router-dom";
+import { useCart } from '../hooks/useCart';
+import { Link, useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import '../styles-header.css'
 
-function Header({ onSearch, totalItemsInCart }) {
-  const [searchTerm, setSearchTerm] = useState('');
+// The pages that show a list of cards, so they can be searched
+const SEARCH_PAGES = ['/', '/gradedcard', '/booster'];
 
-  const handleSearch = () => {
-    onSearch(searchTerm);
+function Header() {
+  const { count: totalItemsInCart } = useCart();
+  const { pathname } = useLocation();
+  const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const currentSearch = searchParams.get('search') || '';
+  const [searchTerm, setSearchTerm] = useState(currentSearch);
+
+  useEffect(() => setSearchTerm(currentSearch), [currentSearch]);
+
+  // Search this page, or the singles if this page has no list of cards
+  const handleSearch = (e) => {
+    e.preventDefault();
+    const term = searchTerm.trim();
+    const page = SEARCH_PAGES.includes(pathname) ? pathname : '/';
+    navigate(term ? `${page}?search=${encodeURIComponent(term)}` : page);
   };
 
   const scrollToContacts = () => {
@@ -35,8 +50,6 @@ function Header({ onSearch, totalItemsInCart }) {
     }
   };
 
-  console.log('Number of items in the cart:', totalItemsInCart);
-
   return (
     <div className="header">
       <div className='logo-container'>
@@ -45,27 +58,34 @@ function Header({ onSearch, totalItemsInCart }) {
         </Link>
       </div>
       <div className="menu-container">
-        <div className="menu-item">Singles card</div>
+          <Link to="/" className="Link">
+            <div className="menu-item">Singles card</div>
+          </Link>
           <Link to="/gradedcard" className="Link">
             <div className="menu-item">Graded card</div>
           </Link>
-        <div className="menu-item">Booster boxes</div>
-        <div className="menu-item">Mystery packs</div>
+          <Link to="/booster" className="Link">
+            <div className="menu-item">Booster boxes</div>
+          </Link>
+          <Link to="/mystery" className="Link">
+            <div className="menu-item">Mystery packs</div>
+          </Link>
         <a href="#contacts" className="menu-item" onClick={scrollToContacts}>Contacts</a>
       </div>
-       <div className="search-bar">
+       <form className="search-bar" onSubmit={handleSearch}>
         <input
           type="text"
-          placeholder="Search..."
+          placeholder="Search by name"
+          aria-label="Search by name"
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
         />
-        <button type="submit" onClick={handleSearch}>
+        <button type="submit">
           Search
         </button>
-      </div>
+      </form>
       <div className="icon-container">
-        <Link to="/cart">
+        <Link to="/cart" className="cart-link">
           <img src={cartIcon} alt="Cart" className="icon" />
           {totalItemsInCart > 0 && <span className="cart-indicator">{totalItemsInCart}</span>}
         </Link>

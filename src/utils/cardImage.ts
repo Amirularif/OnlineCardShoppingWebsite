@@ -1,8 +1,13 @@
 import { SERVER_URL } from '../config';
 import { CardType } from '../interfaces/card';
 
-// Card pictures live on the backend, in images/singles and images/graded
+// Card pictures live on the backend, in one folder per type
+const FOLDERS: Record<CardType, string> = {
+  single: 'singles',
+  graded: 'graded',
+  booster: 'boosters',
+};
+
 export function getCardImage(type: CardType, image: string): string {
-  const folder = type === 'graded' ? 'graded' : 'singles';
-  return `${SERVER_URL}/images/${folder}/${encodeURIComponent(image)}`;
+  return `${SERVER_URL}/images/${FOLDERS[type]}/${encodeURIComponent(image)}`;
 }

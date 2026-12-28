@@ -1,19 +1,25 @@
-import React, {useState} from 'react';
+import React from 'react';
+import { Navigate } from 'react-router-dom';
 import emptycarticon from '../icons/new cart.png'
 import TotalPrice from '../Components/totalprice';
 import Header from '../Components/header';
 import Footer from '../Components/footer';
 import { getCardImage } from '../utils/cardImage';
+import { useAuth } from '../hooks/useAuth';
+import { useCart } from '../hooks/useCart';
 import '../styles-cart.css';
 import '../styles-header.css'; 
 
-function Cart({ cartItems, onRemoveFromCart }) {
-  const [showSuccessMessage, setShowSuccessMessage] = useState(false);
-  const [multipliers, setMultipliers] = useState({});
+function Cart() {
+  const { user, loading: checkingLogin } = useAuth();
+  const { items: cartItems, count, loading, error, updateQuantity, removeFromCart } = useCart();
   const ShoppingCartText = "Shopping Cart";
-  const cartItemCount = cartItems.reduce((total, item) => total + (multipliers[item.id] || 1), 0) + " items";
+  const cartItemCount = count + " items";
 
-  if (!cartItems || cartItems.length === 0) {
+  // The cart belongs to a user, so visitors need to log in first
+  if (!checkingLogin && !user) return <Navigate to="/login" replace state={{ from: '/cart' }} />;
+
+  if (cartItems.length === 0) {
     return (
       <div className="App">
         <Header />
@@ -24,7 +30,7 @@ function Cart({ cartItems, onRemoveFromCart }) {
           </div>
           <div className="empty-cart-container">
             <img  src={emptycarticon} alt="Cart Icon" className="empty-cart-icon"/>
-            <p>Add item to view them in cart</p>
+            <p>{checkingLogin || loading ? 'Loading your cart...' : error || 'Add item to view them in cart'}</p>
           </div>
           <div className="cart-total-price-container">
             <div className="total-price">
@@ -38,36 +44,17 @@ function Cart({ cartItems, onRemoveFromCart }) {
     );
   }
 
-  const handleRemoveClick = (item) => {
-    setShowSuccessMessage(true);
+  const calculatePrice = (item) => (item.price * item.quantity).toFixed(2);
 
-    setTimeout(() => {
-      setShowSuccessMessage(false);
-    }, 3000);
+  const totalPrice = cartItems
+    .reduce((total, item) => total + item.price * item.quantity, 0)
+    .toFixed(2);
 
-    onRemoveFromCart(item);
+  // Offer 1 to 10, but never more than the stock
+  const quantityOptions = (item) => {
+    const max = Math.max(Math.min(10, item.stock), item.quantity);
+    return Array.from({ length: max }, (_, index) => index + 1);
   };
-
-  const handleMultiplierChange = (itemId, value) => {
-    setMultipliers((prevMultipliers) => ({
-      ...prevMultipliers,
-      [itemId]: value,
-    }));
-  };
-
-  const calculatePrice = (item) => {
-    const multiplier = multipliers[item.id] || 1;
-    return (item.price * multiplier).toFixed(2);
-  };
-
-  const calculateTotalPrice = () => {
-    return cartItems.reduce((total, item) => {
-      const updatedPrice = calculatePrice(item);
-      return total + parseFloat(updatedPrice);
-    }, 0).toFixed(2);
-  };
-
-  const totalPrice = calculateTotalPrice();
 
   return (
     <div className="App">
@@ -82,8 +69,8 @@ function Cart({ cartItems, onRemoveFromCart }) {
           </div>
         </div>
         <div className="cart-items-container">
-          {cartItems.map((item, index) => (
-            <div className="cart-item" key={index}>
+          {cartItems.map((item) => (
+            <div className="cart-item" key={item.id}>
               <div className="cart-item-left-container">
                 <img src={getCardImage(item.type, item.image)} alt={item.name} className="cart-item-image" />
               </div>
@@ -98,11 +85,11 @@ function Cart({ cartItems, onRemoveFromCart }) {
               <div className="cart-item-middleright-container">
               <div className="cart-item-dropdown-container">
                 <select
-                  value={multipliers[item.id]}
-                  onChange={(e) => handleMultiplierChange(item.id, parseInt(e.target.value))}
+                  value={item.quantity}
+                  onChange={(e) => updateQuantity(item.id, parseInt(e.target.value))}
                   className="cart-item-dropdown"
                   >
-                  {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((number) => (
+                  {quantityOptions(item).map((number) => (
                     <option key={number} value={number}>
                       {number}
                     </option>
@@ -111,13 +98,9 @@ function Cart({ cartItems, onRemoveFromCart }) {
                 </div>
               </div>
               <div className="cart-items-right-container">
-                <button className="cart-item-remove-button" onClick={() => handleRemoveClick(item)}>
+                <button className="cart-item-remove-button" onClick={() => removeFromCart(item.id)}>
                   X
                 </button>
-                {showSuccessMessage && (
-                  <div className="success-message">
-                    Removed from cart!
-                  </div>)}
                 <div className="cart-item-price">${calculatePrice(item)}</div>
               </div>
             </div>

@@ -34,11 +34,19 @@ router.get("/", async (req, res) => {
   }
 
   if (typeof maxPrice === "string") {
+    if (Number.isNaN(Number(maxPrice))) {
+      res.status(400).json({ message: "maxPrice must be a number" });
+      return;
+    }
     conditions.push("price <= ?");
     values.push(Number(maxPrice)); 
   }
 
   if (typeof minPrice === "string") {
+    if (Number.isNaN(Number(minPrice))) {
+      res.status(400).json({ message: "minPrice must be a number" });
+      return;
+    }
     conditions.push("price >= ?");
     values.push(Number(minPrice)); 
   }
@@ -60,6 +68,12 @@ router.get("/", async (req, res) => {
 // GET one card
 router.get("/:id", async (req, res) => {
   const id = Number(req.params.id);
+
+  if (!Number.isInteger(id)) {
+    res.status(400).json({ message: "id must be a number" });
+    return;
+  }
+
   const [cards] = await db.query<Card[]>(SELECT_CARDS + " WHERE id = ?", [id]);
   const card = cards[0]; // the first (and only) match
 

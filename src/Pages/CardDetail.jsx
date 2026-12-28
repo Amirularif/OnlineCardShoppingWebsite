@@ -5,6 +5,7 @@ import Card from '../Components/card';
 import Footer from '../Components/footer';
 import { useCard } from '../hooks/useCard';
 import { useCards } from '../hooks/useCards';
+import { useCart } from '../hooks/useCart';
 import { getCardImage } from '../utils/cardImage';
 import '../styles-header.css';
 import '../styles-card-detail.css';
@@ -13,6 +14,7 @@ function CardDetail() {
   const { id } = useParams();
   const { card, loading, error } = useCard(id);
   const { cards } = useCards();
+  const { addToCart } = useCart();
 
   if (loading || error || !card) {
     return (
@@ -24,8 +26,8 @@ function CardDetail() {
     );
   }
 
-  const handleAddToCart = () => {
-    // Future implement
+  const handleAddToCart = (chosenCard) => {
+    addToCart(chosenCard.id);
   };
 
   const handleBuyNow = () => {
@@ -56,7 +58,7 @@ function CardDetail() {
           <p className="card-detail-condition">Condition {card.condition}</p>
           <p className="card-detail-price">Price: ${card.price.toFixed(2)}</p>
           <div className="buttons-container">
-            <button className="card-detail-addtocart-btn" onClick={handleAddToCart}>Add to Cart</button>
+            <button className="card-detail-addtocart-btn" onClick={() => handleAddToCart(card)}>Add to Cart</button>
             <button className="card-detail-buynow-btn" onClick={handleBuyNow}>Buy Now</button>
           </div>
         </div>

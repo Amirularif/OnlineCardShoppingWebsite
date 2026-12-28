@@ -4,6 +4,13 @@ import profileIcon from '../icons/profile.png';
 import { useAuth } from '../hooks/useAuth';
 import '../styles-auth.css';
 
+// "Ash Ketchum" -> "AK", "Misty" -> "M"
+function getInitials(name) {
+  const words = name.trim().split(/\s+/);
+  const letters = words.length > 1 ? [words[0], words[words.length - 1]] : words;
+  return letters.map((word) => Array.from(word)[0]).join('').toUpperCase();
+}
+
 // The profile icon: opens the login page, or a small menu when logged in
 function ProfileMenu() {
   const { user, logout } = useAuth();
@@ -30,8 +37,8 @@ function ProfileMenu() {
 
   return (
     <span className="profile-menu">
-      <button type="button" className="profile-button" aria-expanded={open} onClick={() => setOpen(!open)}>
-        <img src={profileIcon} alt="Profile" className="icon" />
+      <button type="button" className="profile-button" aria-label={`Profile of ${user.name}`} aria-expanded={open} onClick={() => setOpen(!open)}>
+        <span className="profile-initials">{getInitials(user.name)}</span>
       </button>
       {open && (
         <div className="profile-dropdown">
