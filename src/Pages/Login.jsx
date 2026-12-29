@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Link, Navigate, useLocation } from 'react-router-dom';
 import AuthLayout from '../Components/authlayout';
+import PasswordInput from '../Components/passwordinput';
 import { useAuth } from '../hooks/useAuth';
 
 function Login() {
@@ -28,12 +29,12 @@ function Login() {
   };
 
   return (
-    <AuthLayout title="Login" subtitle="Welcome back! Log in to see your cart.">
+    <AuthLayout title="Log In" subtitle="Welcome back! Log in to see your cart.">
       <form className="auth-form" onSubmit={handleSubmit}>
         <label htmlFor="login">Email or username</label>
-        <input id="login" name="login" value={form.login} onChange={handleChange} autoComplete="username" required />
+        <input id="login" name="login" placeholder="Enter your email or username" value={form.login} onChange={handleChange} autoComplete="username" required />
         <label htmlFor="password">Password</label>
-        <input id="password" name="password" type="password" value={form.password} onChange={handleChange} autoComplete="current-password" required />
+        <PasswordInput id="password" name="password" placeholder="Enter your password" value={form.password} onChange={handleChange} autoComplete="current-password" required />
         {error && <p className="auth-error" role="alert">{error}</p>}
         <button type="submit" className="auth-button" disabled={loading || submitting}>
           {submitting ? 'Logging in...' : 'Login'}

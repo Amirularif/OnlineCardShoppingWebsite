@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Link, Navigate, useLocation } from 'react-router-dom';
 import AuthLayout from '../Components/authlayout';
+import PasswordInput from '../Components/passwordinput';
 import { useAuth } from '../hooks/useAuth';
 
 function Register() {
@@ -29,16 +30,15 @@ function Register() {
 
   return (
     <AuthLayout title="Create your account" subtitle="Save your cart and pick it up on any device.">
-      <form className="auth-form" onSubmit={handleSubmit}>
+      <form className="auth-form" style={{ marginTop: '20px'}} onSubmit={handleSubmit}>
         <label htmlFor="name">Name</label>
-        <input id="name" name="name" value={form.name} onChange={handleChange} autoComplete="name" required />
+        <input id="name" name="name" placeholder="Enter your name" value={form.name} onChange={handleChange} autoComplete="name" required />
         <label htmlFor="username">Username</label>
-        <input id="username" name="username" value={form.username} onChange={handleChange} autoComplete="username" required />
-        <p className="auth-hint">3 to 20 letters or numbers</p>
+        <input id="username" name="username" placeholder="Enter 3 to 20 letters or numbers" value={form.username} onChange={handleChange} autoComplete="username" required />
         <label htmlFor="email">Email</label>
-        <input id="email" name="email" type="email" value={form.email} onChange={handleChange} autoComplete="email" required />
+        <input id="email" name="email" placeholder="Enter your email" type="email" value={form.email} onChange={handleChange} autoComplete="email" required />
         <label htmlFor="password">Password</label>
-        <input id="password" name="password" type="password" value={form.password} onChange={handleChange} autoComplete="new-password" required />
+        <PasswordInput id="password" name="password" placeholder="Enter your password" value={form.password} onChange={handleChange} autoComplete="new-password" required />
         <p className="auth-hint">At least 8 characters, with one number and one special character</p>
         {error && <p className="auth-error" role="alert">{error}</p>}
         <button type="submit" className="auth-button" disabled={loading || submitting}>

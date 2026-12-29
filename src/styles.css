@@ -352,191 +352,236 @@ button:hover {
     z-index: 999; /* Ensure the message appears above other elements */
 }
 
-@media (max-width: 850px) {
-     
+/* The button that opens the filters is only shown on phones */
+.filter-toggle {
+    display: none;
+}
+
+/* Tablet: a narrow filter column, and as many cards per row as fit */
+@media (max-width: 1100px) {
     .autobiography-section {
-        height: 200px;
-        width: 100%;
-        padding: 10px;
-        border-bottom: 2px solid #2F2838;
-    }
-    
-    .autobiography-text {
-        width: 40%;
-        margin-left: 70px;
-    }
-    
-    .autobio-header{
-        font-size: 25px;
-        padding: 5px;
-        border-bottom: 1px solid #2F2838;
-    }
-    
-    .autobio-description{
-        margin-top: 10px;
-        padding-left: 20px;
-        padding-right: 20px;
-        margin-bottom: 5px;
-        font-size: 15px;
-    }
-    
-    .autobio-code{
-        font-size: 20px;
-        margin-top: 20px;
-    }
-      
-    .autobiography-image img {
-        margin-right: 100px;
-        margin-top: 20px;
-        margin-bottom: 20px;
-        width: 260px; 
+        box-sizing: border-box;
+        gap: 30px;
         height: auto;
+        padding: 25px 30px;
     }
-    
+
+    .autobiography-text {
+        flex: 1;
+        width: auto;
+        margin: 0;
+    }
+
+    .autobio-header {
+        font-size: 40px;
+    }
+
+    .autobio-description {
+        padding: 0;
+        font-size: 20px;
+    }
+
+    .autobio-code {
+        margin-top: 20px;
+        font-size: 28px;
+    }
+
+    .autobiography-image {
+        flex: 1;
+        text-align: center;
+    }
+
+    .autobiography-image img {
+        width: 100%;
+        max-width: 400px;
+        margin: 0;
+    }
+
     .content-container {
-        padding: 5px;
-        display: grid;
-        grid-template-columns: 20% 80%;
+        grid-template-columns: 220px minmax(0, 1fr);
+        gap: 20px;
+        padding: 25px 20px 60px;
     }
-      
+
     .filter-container {
-       margin-top: 50px;
-       margin-left: 20px;
-       margin-right: 10px;
-       margin-bottom: 30%;
+        margin: 0;
     }
-    
-    .filter-header {
-        font-size: 10px;
-        letter-spacing: 3px;
-        margin-top: 10px;
-        margin-bottom: 15px;
-        margin-left: 5px;
+
+    .filter-header,
+    .filter-title {
+        font-size: 20px;
     }
-    
-    .filter-group{
-        margin: 5px;
-        padding: 5px;
+
+    .filter-item {
+        grid-template-columns: 1fr auto;
+        align-items: center;
+        margin: 14px 5px;
+        font-size: 16px;
+        letter-spacing: 0;
     }
-    
-    .filter-title{
-        font-size: 10px;
-        margin-left: 5px;
-        font-weight: bold;
-        letter-spacing: 1px;
-        margin-top: 10px;
-    }
-    
-    .filter-item{
-        font-size: 8px;
-        letter-spacing: 1px;
-        color: #525151;
-        margin: 20px 10px 10px 5px;
-    }
-    
-    .toggle-switch {
-        width: 21px;
-        height: 12px;
-    }
-      
-    .toggle-switch .slider {
-        top: 0;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        transition: 0.4s;
-        border-radius: 34px;
-    }
-      
-    .toggle-switch .slider::before {
-        height: 8px;
-        width: 8px;
-        left: 2px;
-        bottom: 2px;
-        transition: 0.4s;
-        border-radius: 50%;
-    }
-      
-    .toggle-switch input:checked + .slider::before {
-        transform: translateX(9px);
-    }
-    
+
     .card-container {
-        padding: 15px;
-        margin-left: 10px;
-        margin-bottom: 10%;
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 20px;
+        align-content: start;
+        margin: 0;
+        padding: 0;
     }
-      
+
+    .no-result {
+        grid-column: 1 / -1;
+    }
+
     .card {
-        margin-top: 15px;
-        margin-bottom: 15px;
-        margin-left: 12px;
-        margin-right: 12px;
-        width: 150px;
-        height: 280px;   
+        display: flex;
+        flex-direction: column;
+        width: auto;
+        height: auto;
+        margin: 0;
     }
-      
+
     .card img {
-        width: 95px;
-        margin-left: 17%;
-        margin-top: 14%;
-        margin-bottom: 10px;
+        display: block;
+        width: 75%;
+        margin: 16px auto 12px;
     }
 
     .card-details {
-        width: 145px;
-        height: 100px;
-        padding: 2px;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        flex: 1;
+        box-sizing: border-box;
+        width: 100%;
+        height: auto;
+        padding: 10px;
     }
-    
-    .name-container{
-        height: 25%;
+
+    .name-container {
+        flex: 1;
+        height: auto;
     }
-    
-    .name-container .name{
-        margin-top: 5px;
-        margin-bottom: 5px;
-        margin-left: 4px;
-        margin-right: 4px;
-        font-size: 9px;
-        padding: 2px;
+
+    .name-container .name {
+        margin: 0;
     }
-    
+
     .price-description-stock-container {
-        margin-top: 10px;
-        margin-bottom: 5px;
-        padding: 2px;
-        grid-template-columns: 70px 50px;
-        height: 35px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        height: auto;
+        margin: 10px 0;
     }
-      
-    .description-stock-container  .description,.stock {
-        padding: 1px;
-        margin-top: 2px;
-        margin-bottom: 2px;
-        margin-left: 4px;
-        font-size: 8px;
-        height: 10px;
+
+    .description-stock-container .description,
+    .description-stock-container .stock {
+        height: auto;
+        margin: 2px 0;
+        font-size: 14px;
     }
-      
+
     .card-details .price {
-        margin-top: 10%;
-        margin-right: 15%;
-        font-size: 17px;
+        margin: 0;
+        font-size: 26px;
     }
-      
+
     .card-details .addtocartbtn {
-        width: 80%;
-        padding: 6px 12px;
-        font-size: 8px;
+        width: 100%;
+        margin: 0;
+        padding: 10px;
+    }
+}
+
+/* Phone: the filters open with a button, and two cards per row */
+@media (max-width: 600px) {
+    .autobiography-section {
+        flex-direction: column;
+        gap: 20px;
+        padding: 20px;
+    }
+
+    .autobio-header {
+        font-size: 32px;
+    }
+
+    .autobio-description {
+        margin-top: 12px;
+        font-size: 16px;
+    }
+
+    .autobio-code {
+        margin-top: 12px;
+        font-size: 24px;
+    }
+
+    .autobiography-image img {
+        max-width: 260px;
+    }
+
+    .content-container {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 15px;
+        padding: 15px 15px 40px;
+    }
+
+    .filter-toggle,
+    .filter-toggle:hover {
+        display: block;
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #2F2838;
         border-radius: 5px;
-        margin-top: -6px;
-        margin-left: 10%;
+        background-color: white;
+        color: #2F2838;
+        font-size: 16px;
+        cursor: pointer;
     }
-    
+
+    .filter-search-container {
+        display: none;
+    }
+
+    .filter-search-container.open {
+        display: block;
+        margin-top: 15px;
+    }
+
+    .filter-header {
+        display: none;
+    }
+
+    .card-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .name-container .name {
+        font-size: 14px;
+    }
+
+    .price-description-stock-container {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .description-stock-container .description,
+    .description-stock-container .stock {
+        font-size: 13px;
+    }
+
+    .card-details .price {
+        padding-left: 2px;
+        font-size: 24px;
+    }
+
+    .card-details .addtocartbtn {
+        font-size: 14px;
+    }
+
     .success-message {
-        position: fixed;
-        top: 15px;
-        right: 15px;
+        left: 15px;
+        text-align: center;
     }
-  }
+}

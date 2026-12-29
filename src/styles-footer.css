@@ -95,41 +95,57 @@
     margin-right: 3%;
 }
 
-@media (max-width: 850px) {
-    
-    .footer-title-container{
-        height: 60px;
-    }
-    
-    .footer-title{
-        font-size: 15px;
-        letter-spacing: 1px;
-    }
-    
-    .footer-columns{
-        display: grid;
-        grid-template-columns: 25% 25% 25% 25%;
-        margin-left: 20%;
-        margin-right: 12%;
-        margin-top: 2%;
+/* Tablet */
+@media (max-width: 1100px) {
+    .footer-title {
+        font-size: 22px;
+        text-align: center;
     }
 
-    .footer-column-title{
-        font-size: 10px;
-        font-weight: bold;
-        letter-spacing: 1px;
-        margin-top: 4%;
+    .footer-columns {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 24px;
+        margin: 20px 30px;
     }
-    
-    .footer-column-description{
-        font-size: 8px;
-        letter-spacing: 1px;
-        margin-top: 3%;
+
+    .footer-column {
+        justify-self: stretch;
     }
-    
-    .social-icons-container .icon{
-        width: 6%;
-        margin-left: 3%;
-        margin-right: 3%;
+
+    .footer-column-title {
+        font-size: 16px;
     }
-  }
+
+    .footer-column-description-container {
+        margin-right: 0;
+    }
+
+    .footer-column-description {
+        font-size: 14px;
+        letter-spacing: 0;
+        overflow-wrap: anywhere;
+    }
+
+    .social-icons-container {
+        gap: 24px;
+        margin: 20px;
+    }
+
+    .social-icons-container .icon {
+        width: 28px;
+        margin: 0;
+    }
+}
+
+/* Phone */
+@media (max-width: 600px) {
+    .footer-title {
+        font-size: 18px;
+    }
+
+    .footer-columns {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px 20px;
+        margin: 15px 20px;
+    }
+}

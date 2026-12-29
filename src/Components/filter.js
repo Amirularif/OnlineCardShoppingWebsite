@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import Slider from 'rc-slider';
 import 'rc-slider/assets/index.css';
 import '../styles.css';
@@ -32,6 +32,7 @@ const CONDITIONS = {
 };
 
 function Filter({ filters, onChange, onClear, priceRange, showCondition = true }) {
+  const [open, setOpen] = useState(false); // only used on phones
   const groups = showCondition ? [GENERATIONS, STOCK, CONDITIONS] : [GENERATIONS, STOCK];
   const price = filters.price || priceRange;
 
@@ -45,7 +46,11 @@ function Filter({ filters, onChange, onClear, priceRange, showCondition = true }
   };
 
   return (
-    <div className="filter-search-container">
+    <>
+    <button type="button" className="filter-toggle" aria-expanded={open} onClick={() => setOpen(!open)}>
+      {open ? 'Hide filters' : 'Show filters'}
+    </button>
+    <div className={open ? 'filter-search-container open' : 'filter-search-container'}>
       <div className="filter-header">FILTER:</div>
       {groups.map((group) => (
         <div className="filter-group" key={group.key}>
@@ -86,6 +91,7 @@ function Filter({ filters, onChange, onClear, priceRange, showCondition = true }
       </div>
       <button type="button" className="filter-clear" onClick={onClear}>Clear filters</button>
     </div>
+    </>
   );
 }
 

@@ -12,7 +12,7 @@
     align-items: center;
     justify-content: center;
     padding: 40px;
-    background-color: #2F2838;
+    background: #2F2838 url('./images/login_bg.jpg') center / cover no-repeat;
     color: white;
     text-align: center;
 }
@@ -30,34 +30,43 @@
 
 .auth-panel {
     display: flex;
+    flex-direction: column;
     align-items: center;
-    justify-content: center;
     padding: 40px 20px;
+}
+
+/* The logo stays at the top, the form is centered in the space below it */
+.auth-logo-link {
+    width: 100%;
+    max-width: 440px;
 }
 
 .auth-content {
     width: 100%;
-    max-width: 400px;
+    max-width: 440px;
+    margin: auto 0;
 }
 
 .auth-logo {
-    width: 220px;
+    width: 260px;
 }
 
 .auth-title {
     margin: 25px 0 0;
     font-family: 'GlacialIndifference', sans-serif;
-    font-size: 35px;
+    font-size: 40px;
+    font-weight: 700;
 }
 
 .auth-subtitle {
-    margin: 8px 0 10px;
+    margin: 16px 0 16px;
     color: #555657;
 }
 
 .auth-form {
     display: flex;
     flex-direction: column;
+    margin-top: 36px;
 }
 
 .auth-back {
@@ -67,31 +76,61 @@
     color: #555657;
 }
 
-@media (max-width: 850px) {
-    .auth-page {
-        grid-template-columns: 1fr;
-    }
-
-    .auth-art {
-        display: none;
-    }
-}
-
 .auth-form label {
-    margin: 15px 0 5px;
+    margin: 20px 0 5px;
     font-weight: bold;
 }
 
 .auth-form input {
+    box-sizing: border-box;
+    width: 100%;
     padding: 10px;
     border: 1px solid #ccc;
     border-radius: 5px;
     font-size: 16px;
 }
 
+.auth-form input::placeholder {
+    color: #C4C4C4;
+}
+
+.auth-password {
+    position: relative;
+}
+
+.auth-form .auth-password input {
+    padding-right: 48px;
+}
+
+/* Hide Edge's own eye icon, so there is only one */
+.auth-password input::-ms-reveal {
+    display: none;
+}
+
+.auth-password-toggle,
+.auth-password-toggle:hover {
+    position: absolute;
+    top: 0;
+    right: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 100%;
+    padding: 0;
+    background: none;
+    border: none;
+    color: #767676;
+    cursor: pointer;
+}
+
+.auth-password-toggle:hover {
+    color: #2F2838;
+}
+
 .auth-hint {
-    margin: 5px 0 0;
-    font-size: 13px;
+    margin: 10px 4px 6px;
+    font-size: 12px;
     color: #555657;
 }
 
@@ -103,7 +142,7 @@
 
 .auth-button {
     margin-top: 20px;
-    padding: 12px 20px;
+    padding: 14px 20px;
     background-color: #2F2838;
     color: white;
     border: none;
@@ -127,8 +166,52 @@
 }
 
 .auth-switch a {
-    color: #2F2838;
+    color: #5B4DFF;
     font-weight: bold;
+}
+
+/* Tablet and phone: the picture on top, the logo centered below it */
+@media (max-width: 1100px) {
+    .auth-page {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: 300px 1fr;
+    }
+
+    .auth-art {
+        padding: 0;
+        background-position: center 45%;
+    }
+
+    .auth-panel {
+        padding: 25px 20px 40px;
+    }
+
+    .auth-logo-link {
+        text-align: center;
+    }
+
+    .auth-content {
+        margin: 0;
+    }
+}
+
+@media (max-width: 600px) {
+    .auth-page {
+        grid-template-rows: 200px 1fr;
+    }
+
+    .auth-logo {
+        width: 220px;
+    }
+
+    .auth-title {
+        margin-top: 15px;
+        font-size: 32px;
+    }
+
+    .auth-form {
+        margin-top: 20px;
+    }
 }
 
 /* Profile menu in the header */
@@ -187,13 +270,4 @@
 .profile-username {
     font-size: 14px;
     color: #555657;
-}
-
-@media (max-width: 850px) {
-    .profile-initials {
-        width: 20px;
-        height: 20px;
-        margin-left: 12px;
-        font-size: 9px;
-    }
 }

@@ -136,78 +136,111 @@
     right: -8px;
 }
 
-@media (max-width: 850px) {
+/* The menu button is only shown on phones */
+.menu-toggle {
+    display: none;
+}
+
+/* Tablet: logo, search and icons on one row, the menu below */
+@media (max-width: 1100px) {
     .header {
-        padding: 5px 10px;
-        border-bottom: 2px solid #2F2838;
-        height: 80px;
+        flex-wrap: wrap;
+        gap: 12px 20px;
+        height: auto;
+        padding: 12px 20px;
     }
-      
+
     .logo-container {
-        width: 150px;
-        margin-top: 40px;
-        margin-left: 3%;
-        margin-right: 2%;
-    }
-      
-    .logo {
-        width: 100%;
-        height: auto;
-    }
-    
-    .menu-container {
-        display: flex;
-        margin-left: 20px;
-        margin-top: 45px;
-    }
-      
-    .menu-item {
-        margin-right: 10px;
-        font-size: 10px;
-    }
-    
-    .search-bar {
-        margin-top: 35px;
-        margin-right: 10px; 
         width: 200px;
-        height: auto;
-      }
-      
-      .search-bar input[type="text"] {
-        padding: 1px;
-        border: 1px solid #ccc;
-        border-radius: 5px;
-        margin-right: 10px;
-        width: 70%;
-        height: 25px;
-        font-size: 10px;
-      }
-      
-      .search-bar button {
-        padding: 5px 10px;
-        cursor: pointer;
-        font-size: 10px;
-        width: 30%;
-        height: 25px;
-      }
-    
-    .icon-container{
-        margin-top: 35px;
-        margin-right: 5px;
+        margin: 0;
     }
-    
+
+    .search-bar {
+        order: 1;
+        flex: 1;
+        margin: 0;
+    }
+
+    .search-bar input[type="text"] {
+        flex: 1;
+        min-width: 0;
+        font-size: 16px;
+    }
+
+    .icon-container {
+        order: 2;
+        margin: 0 8px 0 0;
+    }
+
+    .menu-container {
+        order: 3;
+        justify-content: center;
+        gap: 30px;
+        width: 100%;
+        margin: 0;
+    }
+
+    .menu-item {
+        margin: 0;
+        padding: 6px 0;
+    }
+}
+
+/* Phone: the menu opens with the menu button, the search gets its own row */
+@media (max-width: 600px) {
+    .header {
+        gap: 12px;
+        padding: 12px 15px;
+    }
+
+    .logo-container {
+        width: 160px;
+    }
+
+    .icon-container {
+        order: 1;
+        margin: 0 4px 0 auto;
+    }
+
     .icon-container .icon {
-        width: 15px;
-        height: 15px;
-        margin-left: 10px;
+        width: 28px;
+        height: 28px;
+    }
+
+    .menu-toggle,
+    .menu-toggle:hover {
+        order: 2;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        padding: 0;
+        background: none;
+        border: none;
+        color: #2F2838;
         cursor: pointer;
     }
-    
-    .cart-indicator {
-        background-color: #2F2838;
-        color: white;
-        font-size: 8px;
-        border-radius: 50%;
-        padding: 2px 4px;
+
+    .menu-container {
+        display: none;
     }
-  }
+
+    .menu-container.open {
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .menu-item {
+        display: block;
+        padding: 12px 5px;
+        border-top: 1px solid #D6D7DC;
+    }
+
+    .search-bar {
+        order: 4;
+        flex: 1 0 100%;
+        min-width: 0;
+    }
+}

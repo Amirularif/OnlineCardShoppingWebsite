@@ -202,84 +202,147 @@
     justify-content: center;
 }
 
-@media (max-width: 850px) {
-
-    .card-detail-container{
-        width: 70%;
-        height: 350px;
-        margin-top: 5%;
-        margin-left: 15%;
-        margin-right: 15%;
-        border-radius: 10px;
+/* Tablet */
+@media (max-width: 1100px) {
+    .card-detail-container {
+        grid-template-columns: 38% 62%;
+        width: auto;
+        margin: 30px;
     }
-    
-    .card-detail-image{
-        width: 150px;
+
+    .card-detail-left-container {
+        align-items: flex-start;
+        padding: 30px;
+    }
+
+    .card-detail-image {
+        width: 100%;
+        max-width: 300px;
+    }
+
+    .card-detail-right-container {
+        padding: 10px 0 20px;
+    }
+
+    .card-detail-name {
+        margin-right: 5%;
+        font-size: 26px;
+    }
+
+    .card-detail-description-and-buttons-container {
+        grid-template-columns: 1fr auto auto;
+        gap: 8px;
+        align-items: center;
+        margin-right: 5%;
+    }
+
+    .card-detail-description-and-buttons-container .card-detail-description {
+        margin: 0;
+        font-size: 18px;
+    }
+
+    .card-detail-description-and-buttons-container .like-button,
+    .card-detail-description-and-buttons-container .share-button {
+        width: auto;
         height: auto;
+        margin: 0;
+        padding: 8px 12px;
+        font-size: 12px;
     }
-    
-    .card-detail-name{
-        font-size: 20px;
-        margin-bottom: 2%;
-    }
-    
-    .card-detail-description-and-buttons-container{
-        display: grid;  
-        grid-template-columns: 75% 15% 15%;
-        margin-right: 12%;
-    }
-    
-    .card-detail-description-and-buttons-container .card-detail-description{
-        font-size: 15px;
-    }
-    
-    .card-detail-description-and-buttons-container .like-button{
-        font-size: 8px;
-        margin-bottom: 10%;
-    }
-    
-    .card-detail-description-and-buttons-container .share-button{
-        font-size: 8px;
-        margin-left: 2%;
-        margin-bottom: 10%;
-    }
-    
-    .card-detail-stock{
-        font-size: 15px;
-    }
-    
-    .card-detail-condition{
-        font-size: 15px;
-    }
-    
-    .card-detail-price{
-        font-size: 30px;
-        margin-bottom: 2%;
-        margin-top: 6%;
-    }
-    
-    .card-detail-addtocart-btn{
-        font-size: 10px;
-        margin-left: 12px;
-    }
-    
-    .card-detail-buynow-btn{
-        font-size: 10px;
-        margin-left: 12px;
-    }
-    
-    .recommend-card-container{
-        margin-left: 1px;
-        margin-right: 1px;
-    }
-    
-    .recommend-card-title-container{
-        height: 55px;
-    }
-    
-    .recommend-card-title{
-        font-size: 20px;
-        margin-bottom: 10%;
-    }
-  }
 
+    .card-detail-stock,
+    .card-detail-condition {
+        font-size: 18px;
+    }
+
+    .card-detail-price {
+        margin-top: 25px;
+        margin-bottom: 25px;
+        font-size: 36px;
+    }
+
+    .buttons-container {
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        margin: 0 5%;
+    }
+
+    .card-detail-addtocart-btn,
+    .card-detail-buynow-btn {
+        width: 100%;
+        margin: 0;
+        padding: 12px;
+    }
+
+    .recommend-card-container {
+        margin: 0 30px 60px;
+    }
+
+    .recommend-card-title-container {
+        height: auto;
+        margin: 0 0 20px;
+    }
+
+    .recommend-card-title {
+        margin: 15px 0;
+        font-size: 28px;
+    }
+
+    .recommend-card-content-container {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 20px;
+    }
+}
+
+/* Phone: the picture above the details */
+@media (max-width: 600px) {
+    .card-detail-container {
+        grid-template-columns: minmax(0, 1fr);
+        margin: 15px;
+    }
+
+    .card-detail-left-container {
+        padding: 20px;
+    }
+
+    .card-detail-image {
+        max-width: 200px;
+    }
+
+    .card-detail-right-container {
+        border-top: 1px solid #D6D7DC;
+        border-left: none;
+        border-radius: 0;
+    }
+
+    .card-detail-name {
+        margin-top: 10px;
+        font-size: 24px;
+    }
+
+    .card-detail-description-and-buttons-container .card-detail-description,
+    .card-detail-stock,
+    .card-detail-condition {
+        font-size: 16px;
+    }
+
+    .card-detail-price {
+        margin-top: 20px;
+        margin-bottom: 20px;
+        font-size: 32px;
+    }
+
+    .recommend-card-container {
+        margin: 0 15px 40px;
+    }
+
+    .recommend-card-title {
+        font-size: 22px;
+    }
+
+    .recommend-card-content-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+}

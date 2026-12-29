@@ -9,12 +9,12 @@ function AuthLayout({ title, subtitle, children }) {
   return (
     <div className="auth-page">
       <div className="auth-art">
-        <img src={cardsImage} alt="" />
-        <p>Evolve the way you collect</p>
+        {/* <img src={cardsImage} alt="" />
+        <p>Evolve the way you collect</p> */}
       </div>
       <main className="auth-panel">
+        <Link to="/" className="auth-logo-link"><img src={logo} alt="James Pokemon Store, back to the shop" className="auth-logo" /></Link>
         <div className="auth-content">
-          <Link to="/"><img src={logo} alt="James Pokemon Store, back to the shop" className="auth-logo" /></Link>
           <h1 className="auth-title">{title}</h1>
           <p className="auth-subtitle">{subtitle}</p>
           {children}
