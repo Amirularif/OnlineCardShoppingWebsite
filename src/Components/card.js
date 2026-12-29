@@ -1,36 +1,37 @@
 import React from 'react';
-import '../styles.css';
 import { Link } from 'react-router-dom';
 import { getCardImage } from '../utils/cardImage';
+import { getStockStatus, getSubtitle } from '../utils/productText';
+import '../styles-card.css';
 
-function Card({ id, type = 'single', title, name, description, stock, price, onAddToCart, image, code, set, rarity, condition }) {
-  const handleAddToCart = () => {
-    onAddToCart({ id, type, title, name, description,stock, price, image, code, set, rarity, condition });
-  };
+// One product in a list: a single, a graded card or a booster box
+function Card({ onAddToCart, ...product }) {
+  const { id, type, name, stock, price, image } = product;
+  const status = getStockStatus(stock);
 
   return (
-    <div className="card"> 
-      <Link to={`/card/${id}`}>
-        <img src={getCardImage(type, image)} alt={name} className="card-image"/>
+    <article className="product-card">
+      <Link to={`/card/${id}`} className="product-card-link">
+        <div className="product-card-media">
+          <img src={getCardImage(type, image)} alt="" loading="lazy" />
+        </div>
+        <h3 className="product-card-name">{name}</h3>
       </Link>
-      <div className="card-details">
-        <div className="name-container">
-          <p className="name">{title} {name} {rarity} {code} {set}</p>
-        </div>
-        <div className="price-description-stock-container">
-          <div className="description-stock-container">
-            <p className="description">{description}</p>
-            <p className="stock">Stock: {stock}</p>
-          </div>
-          <div className="price-container">
-            <p className="price">${price}</p>
-          </div>
-        </div>
-        <button className="addtocartbtn" onClick={handleAddToCart}>
-          Add to Cart
+      <p className="product-card-subtitle">{getSubtitle(product)}</p>
+      <p className={`product-card-stock ${status.level}`}>{status.text}</p>
+      <div className="product-card-footer">
+        <span className="product-card-price">${price.toFixed(2)}</span>
+        <button
+          type="button"
+          className="product-card-button"
+          aria-label={stock === 0 ? `${name} is sold out` : `Add ${name} to cart`}
+          disabled={stock === 0}
+          onClick={() => onAddToCart(product)}
+        >
+          {stock === 0 ? 'Sold out' : 'Add to cart'}
         </button>
       </div>
-    </div> 
+    </article>
   );
 }
 

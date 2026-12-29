@@ -1,0 +1,315 @@
+/* The big panel on the detail page */
+.product-detail {
+    display: grid;
+    grid-template-columns: 43% minmax(0, 1fr);
+    box-sizing: border-box;
+    width: calc(100% - 80px);
+    max-width: 1180px;
+    margin: 50px auto 70px;
+    padding: 11px;
+    background-color: white;
+    border: 1px solid #E5E3E8;
+    border-radius: 24px;
+    color: #1E1926;
+    font-family: 'Outfit Variable', sans-serif;
+}
+
+.product-detail-media {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    height: 580px;
+    padding: 40px;
+    background-color: #F8F4F4;
+    border-radius: 16px;
+}
+
+.product-detail-media img {
+    width: auto;
+    height: 432px;
+    max-width: 100%;
+    object-fit: contain;
+    border-radius: 10px;
+    filter: drop-shadow(0 16px 24px rgba(47, 40, 56, 0.3));
+}
+
+.product-detail-info {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 30px 42px 30px 50px;
+}
+
+.product-detail-top {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.product-detail-generation {
+    flex: 1;
+    margin: 0;
+    color: #4A3A8C;
+    font-size: 16px;
+}
+
+.product-detail-share-text {
+    color: #625D69;
+    font-size: 14px;
+}
+
+.product-detail-icon,
+.product-detail-icon:hover {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid #E5E3E8;
+    border-radius: 50%;
+    background-color: white;
+    cursor: pointer;
+}
+
+.product-detail-icon:hover {
+    border-color: #2F2838;
+}
+
+.product-detail-icon svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: #2F2838;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.product-detail-name {
+    margin: 14px 0 0;
+    font-size: 38px;
+    font-weight: 600;
+    line-height: 1.15;
+    overflow-wrap: anywhere;
+}
+
+.product-detail-price-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+    margin-top: 14px;
+}
+
+.product-detail-price {
+    font-size: 32px;
+    font-weight: 600;
+}
+
+.product-detail-stock {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: #57525E;
+    font-size: 16px;
+}
+
+.product-detail-stock::before {
+    content: "";
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background-color: #2E8B57;
+}
+
+.product-detail-stock.low {
+    color: #9A4310;
+}
+
+.product-detail-stock.low::before {
+    background-color: #D9622B;
+}
+
+.product-detail-stock.out::before {
+    background-color: #A5A1AB;
+}
+
+.product-detail-rows {
+    margin: 26px 0 30px;
+    border-top: 1px solid #E5E3E8;
+}
+
+.product-detail-rows > div {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 15px 0;
+    border-bottom: 1px solid #E5E3E8;
+    font-size: 16px;
+}
+
+.product-detail-rows dt {
+    color: #625D69;
+}
+
+.product-detail-rows dd {
+    margin: 0;
+    font-weight: 500;
+    text-align: right;
+}
+
+.product-detail-actions {
+    display: grid;
+    grid-template-columns: 126px minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: 12px;
+}
+
+.quantity-picker {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-sizing: border-box;
+    height: 54px;
+    padding: 0 6px;
+    border-radius: 999px;
+    background-color: #F2EDF3;
+    font-size: 17px;
+    font-weight: 500;
+}
+
+.quantity-picker button,
+.quantity-picker button:hover {
+    width: 40px;
+    height: 42px;
+    padding: 0;
+    border: none;
+    border-radius: 999px;
+    background: none;
+    color: #1E1926;
+    font-family: inherit;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.quantity-picker button:not(:disabled):hover {
+    background-color: white;
+}
+
+.quantity-picker button:disabled {
+    opacity: 0.35;
+    cursor: default;
+}
+
+.product-detail-add,
+.product-detail-buy {
+    height: 54px;
+    padding: 0 16px;
+    border: 1px solid #2F2838;
+    border-radius: 999px;
+    font-family: inherit;
+    font-size: 17px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.product-detail-add {
+    background-color: #2F2838;
+    color: white;
+}
+
+.product-detail-add:hover {
+    background-color: #0A090C;
+}
+
+.product-detail-buy {
+    background-color: white;
+    color: #1E1926;
+}
+
+.product-detail-buy:hover {
+    background-color: #F2EDF3;
+}
+
+.product-detail-add:disabled,
+.product-detail-buy:disabled {
+    border-color: #E5E3E8;
+    background-color: #E5E3E8;
+    color: #625D69;
+    cursor: default;
+}
+
+.product-detail button:focus-visible {
+    outline: 2px solid #2F2838;
+    outline-offset: 2px;
+}
+
+/* Tablet: Buy now moves to its own row */
+@media (max-width: 1100px) {
+    .product-detail {
+        width: calc(100% - 48px);
+        margin: 30px auto 50px;
+    }
+
+    .product-detail-media {
+        height: 100%;
+        min-height: 460px;
+        padding: 30px;
+    }
+
+    .product-detail-media img {
+        height: 350px;
+    }
+
+    .product-detail-info {
+        padding: 24px 20px 24px 30px;
+    }
+
+    .product-detail-name {
+        font-size: 30px;
+    }
+
+    .product-detail-price {
+        font-size: 28px;
+    }
+
+    .product-detail-actions {
+        grid-template-columns: 126px minmax(0, 1fr);
+    }
+
+    .product-detail-buy {
+        grid-column: 1 / -1;
+    }
+}
+
+/* Phone: the picture above the details */
+@media (max-width: 600px) {
+    .product-detail {
+        grid-template-columns: minmax(0, 1fr);
+        width: calc(100% - 30px);
+        margin: 15px auto 40px;
+        padding: 9px;
+        border-radius: 20px;
+    }
+
+    .product-detail-media {
+        height: 360px;
+        min-height: 0;
+        padding: 25px;
+    }
+
+    .product-detail-media img {
+        height: 100%;
+    }
+
+    .product-detail-info {
+        padding: 22px 14px 20px;
+    }
+
+    .product-detail-name {
+        margin-top: 10px;
+        font-size: 27px;
+    }
+}

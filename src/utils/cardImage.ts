@@ -5,7 +5,7 @@ import { CardType } from '../interfaces/card';
 const FOLDERS: Record<CardType, string> = {
   single: 'singles',
   graded: 'graded',
-  booster: 'boosters',
+  booster: 'booster-box',
 };
 
 export function getCardImage(type: CardType, image: string): string {

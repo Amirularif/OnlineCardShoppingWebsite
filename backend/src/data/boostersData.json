@@ -1,0 +1,92 @@
+[
+  {
+    "title": "Elite Trainer Box",
+    "name": "Black Bolt",
+    "description": "Scarlet and Violet",
+    "stock": 5,
+    "price": 99.9,
+    "image": "black-bolt.avif",
+    "set": "Black Bolt",
+    "packs": 11
+  },
+  {
+    "title": "Elite Trainer Box",
+    "name": "Chaos Rising",
+    "description": "Mega Evolution",
+    "stock": 5,
+    "price": 79.9,
+    "image": "chaos-rising.avif",
+    "set": "Chaos Rising",
+    "packs": 11
+  },
+  {
+    "title": "Elite Trainer Box",
+    "name": "30th Celebration",
+    "description": "Scarlet and Violet",
+    "stock": 1,
+    "price": 199.9,
+    "image": "30th-celebration.avif",
+    "set": "30th Celebration",
+    "packs": 9
+  },
+  {
+    "title": "Elite Trainer Box",
+    "name": "Ascended Heroes",
+    "description": "Mega Evolution",
+    "stock": 0,
+    "price": 69.9,
+    "image": "ascended-heroes.avif",
+    "set": "Ascended Heroes",
+    "packs": 9
+  },
+  {
+    "title": "Elite Trainer Box",
+    "name": "Delta Reign",
+    "description": "Mega Evolution",
+    "stock": 3,
+    "price": 109.9,
+    "image": "delta-reign.avif",
+    "set": "Delta Reign",
+    "packs": 9
+  },
+  {
+    "title": "Elite Trainer Box",
+    "name": "Destined Rivals",
+    "description": "Scarlet and Violet",
+    "stock": 2,
+    "price": 159.9,
+    "image": "destined-rivals.avif",
+    "set": "Destined Rivals",
+    "packs": 9
+  },
+  {
+    "title": "Elite Trainer Box",
+    "name": "Prismatic Evolutions",
+    "description": "Scarlet and Violet",
+    "stock": 2,
+    "price": 299.9,
+    "image": "prismatic-evolution.avif",
+    "set": "Prismatic Evolutions",
+    "packs": 9
+  },
+  {
+    "title": "Elite Trainer Box",
+    "name": "Surging Sparks",
+    "description": "Scarlet and Violet",
+    "stock": 8,
+    "price": 79.9,
+    "image": "surging-sparks.avif",
+    "set": "Surging Sparks",
+    "packs": 9
+  },
+  {
+    "title": "Elite Trainer Box",
+    "name": "White Flare",
+    "description": "Scarlet and Violet",
+    "stock": 5,
+    "price": 99.9,
+    "image": "white-flare.avif",
+    "set": "White Flare",
+    "packs": 9
+  }
+]

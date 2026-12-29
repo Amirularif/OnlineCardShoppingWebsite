@@ -1,6 +1,7 @@
 import React from 'react';
 import { useSearchParams } from 'react-router-dom';
 import Header from './header';
+import Card from './card';
 import Autobiography from './autobioheader';
 import Filter from './filter';
 import Footer from './footer';
@@ -11,7 +12,7 @@ import '../styles.css';
 import '../styles-header.css';
 
 // The shared layout of the singles, graded and booster pages
-function ProductPage({ type, CardComponent, emptyMessage, showCondition }) {
+function ProductPage({ type, emptyMessage, showCondition }) {
   const { addToCart } = useCart();
   const { cards, loading, error } = useCards(type);
   const [searchParams, setSearchParams] = useSearchParams();
@@ -48,7 +49,7 @@ function ProductPage({ type, CardComponent, emptyMessage, showCondition }) {
             <div className="no-result">{message}</div>
           ) : (
             filteredCards.map((card) => (
-              <CardComponent key={card.id} {...card} onAddToCart={(chosen) => addToCart(chosen.id)} />
+              <Card key={card.id} {...card} onAddToCart={(chosen) => addToCart(chosen.id)} />
             ))
           )}
         </div>

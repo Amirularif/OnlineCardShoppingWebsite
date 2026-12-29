@@ -5,7 +5,7 @@ import { FilterOptions } from '../interfaces/filter';
 const NO_FILTERS: FilterOptions = { generations: [], stock: [], conditions: [], price: null };
 
 // "Gem Mint 10" -> "10"
-const getGrade = (condition: string) => condition.match(/\d+/)?.[0] ?? '';
+const getGrade = (condition: string | null) => condition?.match(/\d+/)?.[0] ?? '';
 
 // An empty group means the shopper did not use that filter
 const matches = (chosen: string[], value: string) => chosen.length === 0 || chosen.includes(value);

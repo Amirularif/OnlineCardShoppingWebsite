@@ -26,7 +26,8 @@ body {
  
 .autobiography-section {
     display: flex;
-    height: 400px;
+    box-sizing: border-box;
+    min-height: 400px;
     width: 100%;
     background-color: #f2f2f2; /*#E7DFD8*/
     padding: 10px;
@@ -76,56 +77,46 @@ body {
 }
 
 .content-container {
-    padding: 5px;
     display: grid;
-    grid-template-columns: 20% 80%;
-    justify-content: space-between;
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: 64px; /* clearly wider than the space between cards */
+    max-width: 1800px;
+    margin: 0 auto;
+    padding: 40px 40px 80px;
 }
   
-.filter-container {
-   margin-top: 50px;
-   margin-left: 20px;
-   margin-right: 10px;
-   margin-bottom: 30%;
-}
-
 .filter-header {
     font-family: "GlacialIndifference";
-    font-size: 25px;
+    font-size: 22px;
     font-weight: bold;
     letter-spacing: 3px;
     color: #343333;
-    margin-top: 10px;
-    margin-bottom: 15px;
-    margin-left: 5px;
+    margin: 0 0 20px;
 }
 
 .filter-group{
     text-align: left;
     border-top: 1px solid #D6D7DC;
-    margin: 5px;
-    padding: 5px;
+    padding: 20px 0;
 }
 
 .filter-title{
     font-family: "GlacialIndifference";
-    font-size: 25px;
-    margin-left: 5px;
+    font-size: 19px;
     font-weight: bold;
-    letter-spacing: 1px;
+    letter-spacing: 0.5px;
     color: #343333;
-    margin-top: 10px;
 }
 
 .filter-item{
     display: grid;
-    grid-template-columns: 80% 20%;
-    justify-content:space-evenly;
+    grid-template-columns: 1fr auto;
+    align-items: center;
     font-family: "GlacialIndifference";
-    font-size: 20px;
-    letter-spacing: 1px;
+    font-size: 16px;
+    letter-spacing: 0.3px;
     color: #525151;
-    margin: 20px 10px 10px 5px;
+    margin-top: 16px;
 }
 
 label.filter-item {
@@ -133,7 +124,7 @@ label.filter-item {
 }
 
 .filter-price {
-    margin: 25px 20px 10px 12px;
+    margin: 22px 8px 0;
 }
 
 .filter-price .rc-slider-track {
@@ -153,7 +144,7 @@ label.filter-item {
 }
 
 .filter-clear {
-    margin: 15px 10px;
+    margin-top: 5px;
     padding: 10px 15px;
     border: 1px solid #2F2838;
     border-radius: 5px;
@@ -215,126 +206,22 @@ label.filter-item {
     transform: translateX(18px);
 }
 
+/* As many equal columns as fit, filling the full width */
 .card-container {
-    display: flex;
-    justify-content: flex-start;
-    flex-wrap: wrap;
-    padding: 15px;
-    margin-left: 10px;
-    margin-bottom: 10%;
-}
-  
-.card {
     display: grid;
-    justify-content: center;
-    background-color: #F8F4F4; /* Grey section at the top */
-    border-radius: 10px;
-    border: 1px solid #D6D7DC;
-    box-shadow: 0 1px 3px rgba(0,0,0,0.12), 0 1px 2px rgba(0,0,0,0.24);
-    transition: all 0.3s cubic-bezier(.25,.8,.25,1);
-    overflow: hidden; /* Clip rounded corners */
-    position: relative;
-    margin-top: 30px;
-    margin-bottom: 30px;
-    margin-left: 25px;
-    margin-right: 25px;
-    width: 245px;
-    height: 509px;   
+    grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+    gap: 28px;
+    align-content: start;
 }
 
-.card:hover {
-    box-shadow: 0 14px 28px rgba(0,0,0,0.25), 0 10px 10px rgba(0,0,0,0.22);
-}
-  
-.card img {
-    width: 180px;
-    height: auto;
-    object-fit: cover;
-    margin-left: 13%;
-    margin-top: 10%;
-    margin-bottom: 10px;
-}
-  
-.card-details {
-    width: 235px;
-    height: 207px;
-    justify-content: space-between;
-    align-items: flex-start;
-    background-color: white; /* White section at the bottom */
-    padding: 5px;
-    border-bottom-left-radius: 10px;
-    border-bottom-right-radius: 10px;
-    border-top: 1px solid #D6D7DC;
-    font-family: 'GlacialIndifference';
+.no-result {
+    grid-column: 1 / -1;
 }
 
-.name-container{
-    height: 20%;
-}
-
-.name-container .name{
-    margin-top: 10px;
-    margin-bottom: 10px;
-    margin-left: 5px;
-    margin-right: 5px;
-    text-align: left;
-    font-size: 15px;
-    padding: 2px;
-    font-weight: bolder;
-}
-
-.price-description-stock-container {
-    margin-top: 18px;
-    margin-bottom: 10px;
-    padding: 2px;
-    display: grid;
-    grid-template-columns: 130px 110px;
-    justify-content: space-between;
-    height: 70px;
-}
-  
-.description-stock-container {
-    display: flex;
-    flex-direction: column;
-  }
-  
-.description-stock-container  .description,.stock {
-    padding: 2px;
-    margin-top: 5px;
-    margin-bottom: 5px;
-    margin-left: 5px;
-    font-size: 15px;
-    text-align: left;
-    height: 20px;
-}
-  
-.card-details .price {
-    margin-top: 10%;
-    margin-right: 15%;
-    font-family: 'TTBackward';
-    font-size: 35px;
-    font-weight: bold;
-    text-align: right;
-}
-  
-.card-details .addtocartbtn {
-    background-color: #2F2838;
-    width: 80%;
-    color: white;
-    border: none;
-    padding: 10px 20px;
-    text-align: center;
-    text-decoration: none;
-    display: block;
-    font-size: 16px;
-    cursor: pointer;
-    border-radius: 5px;
-    margin-top: 10px;
-    margin-left: 24px;
-}
-  
-.card-details .addtocartbtn:hover {
-    background-color: #0a090c;
+@media (min-width: 1500px) {
+    .card-container {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
 }
   
 button:hover {
@@ -398,100 +285,16 @@ button:hover {
     }
 
     .content-container {
-        grid-template-columns: 220px minmax(0, 1fr);
-        gap: 20px;
-        padding: 25px 20px 60px;
-    }
-
-    .filter-container {
-        margin: 0;
-    }
-
-    .filter-header,
-    .filter-title {
-        font-size: 20px;
-    }
-
-    .filter-item {
-        grid-template-columns: 1fr auto;
-        align-items: center;
-        margin: 14px 5px;
-        font-size: 16px;
-        letter-spacing: 0;
+        grid-template-columns: 190px minmax(0, 1fr);
+        gap: 40px;
+        padding: 30px 24px 60px;
     }
 
     .card-container {
-        display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
         gap: 20px;
-        align-content: start;
-        margin: 0;
-        padding: 0;
     }
 
-    .no-result {
-        grid-column: 1 / -1;
-    }
-
-    .card {
-        display: flex;
-        flex-direction: column;
-        width: auto;
-        height: auto;
-        margin: 0;
-    }
-
-    .card img {
-        display: block;
-        width: 75%;
-        margin: 16px auto 12px;
-    }
-
-    .card-details {
-        display: flex;
-        flex-direction: column;
-        align-items: stretch;
-        flex: 1;
-        box-sizing: border-box;
-        width: 100%;
-        height: auto;
-        padding: 10px;
-    }
-
-    .name-container {
-        flex: 1;
-        height: auto;
-    }
-
-    .name-container .name {
-        margin: 0;
-    }
-
-    .price-description-stock-container {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        height: auto;
-        margin: 10px 0;
-    }
-
-    .description-stock-container .description,
-    .description-stock-container .stock {
-        height: auto;
-        margin: 2px 0;
-        font-size: 14px;
-    }
-
-    .card-details .price {
-        margin: 0;
-        font-size: 26px;
-    }
-
-    .card-details .addtocartbtn {
-        width: 100%;
-        margin: 0;
-        padding: 10px;
-    }
 }
 
 /* Phone: the filters open with a button, and two cards per row */
@@ -555,29 +358,6 @@ button:hover {
     .card-container {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 12px;
-    }
-
-    .name-container .name {
-        font-size: 14px;
-    }
-
-    .price-description-stock-container {
-        flex-direction: column;
-        align-items: flex-start;
-    }
-
-    .description-stock-container .description,
-    .description-stock-container .stock {
-        font-size: 13px;
-    }
-
-    .card-details .price {
-        padding-left: 2px;
-        font-size: 24px;
-    }
-
-    .card-details .addtocartbtn {
-        font-size: 14px;
     }
 
     .success-message {

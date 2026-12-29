@@ -9,9 +9,9 @@ interface CartContextValue {
   count: number; // how many cards in total, for the header
   loading: boolean;
   error: string;
-  addToCart: (cardId: number) => Promise<void>;
-  updateQuantity: (cardId: number, quantity: number) => Promise<void>;
-  removeFromCart: (cardId: number) => Promise<void>;
+  addToCart: (productId: number, quantity?: number) => Promise<boolean>; // true if it was added
+  updateQuantity: (productId: number, quantity: number) => Promise<void>;
+  removeFromCart: (productId: number) => Promise<void>;
 }
 
 const CartContext = createContext<CartContextValue | null>(null);
@@ -60,28 +60,33 @@ export function CartProvider({ children }: { children: ReactNode }) {
 
   // Make a change on the backend, then show the cart as the backend has it
   const change = async (action: () => Promise<void>, successMessage: string) => {
+    let worked = true;
     try {
       await action();
       setMessage(successMessage);
     } catch (err) {
+      worked = false;
       setMessage((err as Error).message);
     }
     await loadCart();
+    return worked;
   };
 
-  const addToCart = async (cardId: number) => {
+  const addToCart = async (productId: number, quantity = 1) => {
     if (!user) {
       navigate('/login', { state: { from: location.pathname } });
-      return;
+      return false;
     }
-    await change(() => cartService.addToCart(cardId), 'Successfully added to cart!');
+    return change(() => cartService.addToCart(productId, quantity), 'Successfully added to cart!');
   };
 
-  const updateQuantity = (cardId: number, quantity: number) =>
-    change(() => cartService.updateQuantity(cardId, quantity), '');
+  const updateQuantity = async (productId: number, quantity: number) => {
+    await change(() => cartService.updateQuantity(productId, quantity), '');
+  };
 
-  const removeFromCart = (cardId: number) =>
-    change(() => cartService.removeFromCart(cardId), 'Removed from cart!');
+  const removeFromCart = async (productId: number) => {
+    await change(() => cartService.removeFromCart(productId), 'Removed from cart!');
+  };
 
   const count = items.reduce((total, item) => total + item.quantity, 0);
 

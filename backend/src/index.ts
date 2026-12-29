@@ -1,5 +1,5 @@
 import express from "express";
-import cardsRouter from "./routes/cards.js";
+import productsRouter from "./routes/products.js";
 import authRouter from "./routes/auth.js";
 import cartRouter from "./routes/cart.js";
 import { db } from "./db.js";
@@ -26,8 +26,8 @@ app.use("/images", express.static("images"));
 // User Data
 app.use("/api/auth", authRouter)
 
-// Cards data
-app.use("/api/cards", cardsRouter);
+// Products (singles, graded cards and booster boxes)
+app.use("/api/products", productsRouter);
 
 // Carts data
 app.use("/api/cart", cartRouter);

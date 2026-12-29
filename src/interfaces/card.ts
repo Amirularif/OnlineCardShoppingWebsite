@@ -1,6 +1,7 @@
 export type CardType = 'single' | 'graded' | 'booster';
 
-// The shape of one card, as sent by the backend
+// The shape of one product, as sent by the backend.
+// Booster boxes have no rarity, code or condition, and cards have no packs.
 export interface Card {
   id: number;
   type: CardType;
@@ -10,13 +11,14 @@ export interface Card {
   stock: number;
   price: number;
   image: string;
-  rarity: string;
-  code: string;
   set: string;
-  condition: string;
+  rarity: string | null;
+  code: string | null;
+  condition: string | null;
+  packs: number | null;
 }
 
-// The optional filters of GET /api/cards
+// The optional filters of GET /api/products
 export interface CardFilters {
   name?: string;
   minPrice?: number;

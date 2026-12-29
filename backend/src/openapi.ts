@@ -75,31 +75,33 @@ export const openapi = {
         },
       },
     },
-    "/api/cards": {
+    "/api/products": {
       get: {
-        tags: ["Cards"], // the group it appears under
-        summary: "Get all cards, with optional filters",
+        tags: ["Products"], // the group it appears under
+        summary: "Get all products, with optional filters",
         parameters: [
           { name: "name", in: "query", schema: { type: "string" }, },
           { name: "maxPrice", in: "query", schema: { type: "number" } },
           { name: "minPrice", in: "query", schema: {type: "number"} },
-          { name: "type", in: "query", schema:{ type: "string", enum: ["single", "graded"]}},
+          { name: "type", in: "query", schema:{ type: "string", enum: ["single", "graded", "booster"]}},
         ],
         responses: {
-          200: { description: "A list of cards" },
+          200: { description: "A list of products" },
+          400: { description: "minPrice or maxPrice is not a number" },
         },
       },
     },
-    "/api/cards/{id}" : {
+    "/api/products/{id}" : {
         get: {
-            tags: ["Cards"],
-            summary: "Get one card",
+            tags: ["Products"],
+            summary: "Get one product",
             parameters: [
                 { name: "id", in: "path", required: true, schema: {type: "integer"}},
             ],
             responses: {
-                200: { description: "One card"},
-                404: { description: "Card not found"}
+                200: { description: "One product"},
+                400: { description: "id must be a number"},
+                404: { description: "Product not found"}
             }
         }
     },
@@ -123,20 +125,20 @@ export const openapi = {
           required: true,
           content: {
             "application/json": {
-              example: { cardId: 4 }
+              example: { productId: 4, quantity: 1 }
             },
           },
         },
         responses : {
           201: { description: "Added to cart" },
-          400: { description: "cardId has to be a number" },
+          400: { description: "productId or quantity is not valid" },
           401: { description: "Not logged in, or session has expired" },
-          404: { description: "Card not found" },
-          409: { description: "Not enough cards in stock"}
+          404: { description: "Product not found" },
+          409: { description: "Not enough stock"}
         }
       }
     },
-    "/api/cart/items/{cardId}": {
+    "/api/cart/items/{productId}": {
       patch: {
         tags: ["Cart"],
         summary: "Update card quantity in cart",
@@ -150,14 +152,14 @@ export const openapi = {
           },
         },
         parameters: [
-          { name: "cardId", in: "path", required: true, schema: { type: "integer" } },
+          { name: "productId", in: "path", required: true, schema: { type: "integer" } },
         ],
         responses : {
           200: { description: "Quantity updated" },
-          400: { description: "cardId has must be a number"},
+          400: { description: "productId has must be a number"},
           401: { description: "Not logged in, or session has expired"},
           404: { description: "The card is not in your cart" },
-          409: { description: "Not enough cards in stock" },
+          409: { description: "Not enough stock" },
         }
       },
       delete: {
@@ -165,11 +167,11 @@ export const openapi = {
         summary: "Remove card from cart",
         security: [{ bearerAuth: [] }],
         parameters: [
-          { name: "cardId", in: "path", required: true, schema: { type: "integer" } },
+          { name: "productId", in: "path", required: true, schema: { type: "integer" } },
         ],
         responses : {
           200: { description: "Removed from cart"},
-          400: { description: "cardId has must be a number"},
+          400: { description: "productId has must be a number"},
           401: { description: "Not logged in, or session has expired"},
         }
       }

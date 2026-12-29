@@ -5,6 +5,7 @@ import TotalPrice from '../Components/totalprice';
 import Header from '../Components/header';
 import Footer from '../Components/footer';
 import { getCardImage } from '../utils/cardImage';
+import { getDetail, getFullName } from '../utils/productText';
 import { useAuth } from '../hooks/useAuth';
 import { useCart } from '../hooks/useCart';
 import '../styles-cart.css';
@@ -76,10 +77,10 @@ function Cart() {
               </div>
               <div className="cart-item-middleleft-container">
                 <div className="cart-items-name-description">
-                  <p className="name">{item.title} {item.name} {item.rarity} {item.code} {item.set}</p>
+                  <p className="name">{getFullName(item)}</p>
                   <p className="description">{item.description}</p>
-                  <p className="condition">Condition {item.condition}</p>
-                  <p className="price">{item.price}</p>
+                  <p className="condition">{getDetail(item)}</p>
+                  <p className="price">${item.price.toFixed(2)}</p>
                 </div>
               </div>
               <div className="cart-item-middleright-container">

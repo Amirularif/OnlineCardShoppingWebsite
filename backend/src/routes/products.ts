@@ -2,27 +2,32 @@ import { Router } from "express";
 import type { RowDataPacket } from "mysql2";
 import {db} from "../db.js";
 
-// Shape of card
-interface Card extends RowDataPacket{
+// Shape of product. Cards have no packs, and booster boxes have no rarity, code or condition.
+interface Product extends RowDataPacket{
     id: number;
-    type: "single" | "graded";
+    type: "single" | "graded" | "booster";
     title: string;
     name: string;
     description: string;
     stock: number;
     price: number;
     image: string;
-    rarity: string;
-    code: string;
     set: string;
-    condition: string;
+    rarity: string | null;
+    code: string | null;
+    condition: string | null;
+    packs: number | null;
 }
 
-const SELECT_CARDS = "SELECT id, type, title, name, description, stock, price, image, rarity, code," +
-  "set_name AS 'set', card_condition AS 'condition' FROM cards";
+// LEFT JOIN keeps every product, and fills in null when it has no row in that details table
+const SELECT_PRODUCTS = `SELECT id, type, title, name, description, stock, price, image,
+    set_name AS 'set', rarity, code, card_condition AS 'condition', packs
+  FROM products
+  LEFT JOIN card_details ON card_details.product_id = products.id
+  LEFT JOIN booster_details ON booster_details.product_id = products.id`;
 const router = Router();
 
-// GET all card
+// GET all products
 router.get("/", async (req, res) => {
   const { name, maxPrice, minPrice, type } = req.query;
   const conditions: string[] = [];          // the SQL parts
@@ -56,16 +61,17 @@ router.get("/", async (req, res) => {
     values.push(type); 
   }
 
-  let sql = SELECT_CARDS;
+  let sql = SELECT_PRODUCTS;
   if (conditions.length > 0) {
     sql += " WHERE " + conditions.join(" AND ");
   }
+  sql += " ORDER BY id";
 
-  const [cards] = await db.query<Card[]>(sql, values);
-  res.json(cards);
+  const [products] = await db.query<Product[]>(sql, values);
+  res.json(products);
 });
 
-// GET one card
+// GET one product
 router.get("/:id", async (req, res) => {
   const id = Number(req.params.id);
 
@@ -74,15 +80,15 @@ router.get("/:id", async (req, res) => {
     return;
   }
 
-  const [cards] = await db.query<Card[]>(SELECT_CARDS + " WHERE id = ?", [id]);
-  const card = cards[0]; // the first (and only) match
+  const [products] = await db.query<Product[]>(SELECT_PRODUCTS + " WHERE id = ?", [id]);
+  const product = products[0]; // the first (and only) match
 
-  if (!card) {
-    res.status(404).json({ message: "Card not found" });
+  if (!product) {
+    res.status(404).json({ message: "Product not found" });
     return;
   }
 
-  res.json(card);
+  res.json(product);
 });
 
 export default router;

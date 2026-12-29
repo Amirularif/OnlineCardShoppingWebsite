@@ -11,6 +11,7 @@ const GENERATIONS = {
     { value: 'Sun and Moon', label: 'Sun & Moon' },
     { value: 'Black and White', label: 'Black & White' },
     { value: 'Scarlet and Violet', label: 'Scarlet & Violet' },
+    { value: 'Mega Evolution', label: 'Mega Evolution' },
   ],
 };
 const STOCK = {
@@ -51,7 +52,7 @@ function Filter({ filters, onChange, onClear, priceRange, showCondition = true }
       {open ? 'Hide filters' : 'Show filters'}
     </button>
     <div className={open ? 'filter-search-container open' : 'filter-search-container'}>
-      <div className="filter-header">FILTER:</div>
+      <div className="filter-header">FILTER</div>
       {groups.map((group) => (
         <div className="filter-group" key={group.key}>
           <div className="filter-title">{group.title}</div>
